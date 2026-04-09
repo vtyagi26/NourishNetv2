@@ -117,12 +117,10 @@ Where:
     cd ML
 
     python -m venv venv
-
-# Windows
+    
     source venv/bin/activate
 
-# Mac/Linux
-    venv\Scripts\activate
+---
     
 
     pip install fastapi uvicorn sqlalchemy scikit-learn pandas
