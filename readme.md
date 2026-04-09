@@ -92,21 +92,21 @@ Where:
 
 ## 📂 Project Structure
 
-NourishNet/
-├── ML/                     # Backend & ML Logic
-│   ├── routes/             # API Endpoints
-│   ├── app.py              # FastAPI Entry Point
-│   ├── databaseSchema.py   # SQLAlchemy Models
-│   ├── datamodel.py        # Pydantic Schemas
-│   └── model.pkl           # Trained ML Model
-│
-├── frontend/               # React Application
-│   ├── src/
-│   │   ├── pages/          # UI Pages
-│   │   └── services/       # API Integration
-│   └── vite.config.js
-│
-└── README.md
+    NourishNet/
+    ├── ML/                     # Backend & ML Logic
+    │   ├── routes/             # API Endpoints
+    │   ├── app.py              # FastAPI Entry Point
+    │   ├── databaseSchema.py   # SQLAlchemy Models
+    │   ├── datamodel.py        # Pydantic Schemas
+    │   └── model.pkl           # Trained ML Model
+    │
+    ├── frontend/               # React Application
+    │   ├── src/
+    │   │   ├── pages/          # UI Pages
+    │   │   └── services/       # API Integration
+    │   └── vite.config.js
+    │
+    └── README.md
 
 ---
 
@@ -114,35 +114,36 @@ NourishNet/
 
 ### 1. Backend Setup
 
-cd ML
+    cd ML
 
-python -m venv venv
+    python -m venv venv
 
 # Windows
-venv\Scripts\activate
+    source venv/bin/activate
 
 # Mac/Linux
-source venv/bin/activate
+    venv\Scripts\activate
+    
 
-pip install fastapi uvicorn sqlalchemy scikit-learn pandas
+    pip install fastapi uvicorn sqlalchemy scikit-learn pandas
 
-uvicorn app:app --reload
+    uvicorn app:app --reload
 
 ---
 
 ### 2. Frontend Setup
 
-cd frontend
+    cd frontend
 
-npm install --legacy-peer-deps
+    npm install --legacy-peer-deps
 
 Create a `.env` file:
 
-VITE_GEOAPIFY_API_KEY=your_api_key_here
+    VITE_GEOAPIFY_API_KEY=your_api_key_here
 
 Run the frontend:
 
-npm run dev
+    npm run dev
 
 ---
 
@@ -165,25 +166,6 @@ npm run dev
 
 ---
 
-## 🤝 Contributing
-
-1. Fork the repository  
-2. Create a branch  
-   git checkout -b feature/YourFeature  
-3. Commit changes  
-   git commit -m "Add YourFeature"  
-4. Push  
-   git push origin feature/YourFeature  
-5. Open a Pull Request  
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See LICENSE for more information.
-
----
-
 ## 💡 Future Improvements
 
 - Advanced ML models (Random Forest, XGBoost)  
@@ -191,10 +173,4 @@ Distributed under the MIT License. See LICENSE for more information.
 - Notification system  
 - Logistics optimization  
 
----
-
-## 🙌 Acknowledgements
-
-- Open-source ML and web frameworks  
-- Geoapify for geolocation services  
-- Contributors and community  
+---  
