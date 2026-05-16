@@ -12,31 +12,11 @@ import AccountDetails from "./AccountDetails/AccountDetails.jsx";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
+function displayInformation(index) {
+    console.log("Selected donation index:", index);
+}
+
 const donationHistory = [
-  {
-    id: 1,
-    itemName: "Pizza",
-    restaurant: "Tasty Bites",
-    quantity: 5,
-    price: 100,
-    expiryDate: "2023-06-30",
-  },
-  {
-    id: 2,
-    itemName: "Salad",
-    restaurant: "Spice Garden",
-    quantity: 3,
-    price: 50,
-    expiryDate: "2023-06-29",
-  },
-  {
-    id: 3,
-    itemName: "Pasta",
-    restaurant: "Fresh Feast",
-    quantity: 4,
-    price: 80,
-    expiryDate: "2023-07-01",
-  },
 ];
 
 const AvailableRestaurants = () => {

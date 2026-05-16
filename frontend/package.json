@@ -11,8 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@geoapify/geocoder-autocomplete": "^3.0.1",
-    "@geoapify/react-geocoder-autocomplete": "^3.0.0",
+    "@geoapify/geocoder-autocomplete": "^2.0.0",
     "axios": "^1.6.8",
     "react": "^18.2.0",
     "react-datetime": "^3.2.0",

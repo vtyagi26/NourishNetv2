@@ -1,86 +1,304 @@
 .sideNavbar {
-    background-color: #214F4B;
     position: fixed;
-    height: 100%;
+    top: 4.6rem;
     left: 0;
-    width: 200px; /* Slightly increased width for better spacing */
-    padding-top: 4rem; /* Adjusted padding for better alignment */
-    padding-bottom: 2rem;
-    z-index: 5;
-    overflow-y: auto; /* Allows vertical scrolling if content exceeds */
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for better separation */
-}
+    bottom: 0;
+    z-index: 900;
 
-.top img {
-    max-height: 6rem;
-    margin-top: 4rem;
-}
+    width: 260px;
+    height: calc(100vh - 4.6rem);
 
-.top {
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+
+    padding: 1.4rem 1rem;
+
+    background:
+        linear-gradient(180deg, rgba(7, 28, 24, 0.96), rgba(10, 47, 41, 0.96)),
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.2), transparent 35%);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.22);
+
+    overflow-y: auto;
 }
 
-.sideNavbar .top ul {
-    list-style: none; /* Removed unnecessary type declaration */
-    padding: 0;
-    margin-top: 2rem;
-    width: 100%; /* Ensures the list spans the full width */
-}
-
-.top ul li {
-    width: 90%; /* Adds some spacing on both sides */
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start; /* Aligns icons and text to the left */
-    align-items: center;
-    margin: 0.5rem auto; /* Adjusted margin for better spacing */
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Adds a hover effect */
-    cursor: pointer;
-}
-
-.top ul li:hover, .top ul li:active {
-    background-color: #08332F;
-    transform: scale(1.05); /* Slightly enlarges on hover for a modern effect */
-}
-
-.top ul li p {
-    color: white;
-    margin-left: 0.75rem; /* Adjusted for better spacing */
-    font-size: 0.9rem; /* Made text size consistent */
-    font-weight: 500;
-}
-
-.bottom {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    margin-top: auto; /* Pushes the logout section to the bottom */
-}
-
-.bottom p {
-    text-align: center;
+.profileSection {
     display: flex;
     align-items: center;
+    gap: 0.9rem;
+
     padding: 1rem;
-    color: white;
-    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+
+    border-radius: 1.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+}
+
+.avatarWrapper {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.35), rgba(14, 165, 233, 0.25));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.userImg {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profileText h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+}
+
+.profileText p {
+    margin: 0.25rem 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.navMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.navItem {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    padding: 0.95rem 1rem;
+
+    border: none;
+    outline: none;
+    border-radius: 1rem;
+
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Adds a hover effect */
-    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.76);
+    background: transparent;
+
+    font-size: 0.93rem;
+    font-weight: 800;
+    text-align: left;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.bottom p:hover {
-    background-color: #08332F;
-    transform: scale(1.05); /* Slightly enlarges on hover */
+.navItem:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.11);
+    transform: translateX(6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
-.logoutImg {
-    margin-right: 0.75rem; /* Adjusted spacing for icon and text */
-    font-size: 1.2rem; /* Slightly increased icon size */
+.navItem:active {
+    transform: translateX(2px) scale(0.99);
+}
+
+.navIcon {
+    width: 2.45rem;
+    height: 2.45rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.1);
+
+    color: #86efac;
+    font-size: 1.35rem;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.navItem:hover .navIcon {
+    background: rgba(34, 197, 94, 0.22);
+    color: #bbf7d0;
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.bottomSection {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.logoutBtn {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    padding: 0.95rem 1rem;
+
+    border: none;
+    outline: none;
+    border-radius: 1rem;
+
+    cursor: pointer;
+
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.22);
+
+    font-size: 0.95rem;
+    font-weight: 900;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.logoutBtn:hover {
+    color: #ffffff;
+    background: rgba(239, 68, 68, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(239, 68, 68, 0.16);
+}
+
+.logoutIcon {
+    font-size: 1.25rem;
+}
+
+.sideNavbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sideNavbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sideNavbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+    .sideNavbar {
+        top: 0;
+        width: 82px;
+        height: 100vh;
+        padding: 1rem 0.7rem;
+    }
+
+    .profileSection {
+        justify-content: center;
+        padding: 0.8rem 0.5rem;
+    }
+
+    .profileText {
+        display: none;
+    }
+
+    .navItem {
+        justify-content: center;
+        padding: 0.85rem 0.5rem;
+    }
+
+    .navItem span:last-child {
+        display: none;
+    }
+
+    .navIcon {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .logoutBtn span {
+        display: none;
+    }
+
+    .logoutBtn {
+        padding: 0.9rem 0.5rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .sideNavbar {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        width: 100%;
+        height: 72px;
+
+        flex-direction: row;
+        align-items: center;
+
+        padding: 0.45rem 0.75rem;
+
+        border-right: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .profileSection {
+        display: none;
+    }
+
+    .navMenu {
+        flex: 1;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0.35rem;
+    }
+
+    .navItem {
+        flex: 1;
+        padding: 0.55rem 0.3rem;
+        border-radius: 0.85rem;
+    }
+
+    .navItem:hover {
+        transform: translateY(-3px);
+    }
+
+    .navIcon {
+        width: 2.35rem;
+        height: 2.35rem;
+        font-size: 1.25rem;
+    }
+
+    .bottomSection {
+        margin-top: 0;
+        padding-top: 0;
+        margin-left: 0.35rem;
+    }
+
+    .logoutBtn {
+        width: 2.6rem;
+        height: 2.6rem;
+        padding: 0;
+        border-radius: 0.85rem;
+    }
 }

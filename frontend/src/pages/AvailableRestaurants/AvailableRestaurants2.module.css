@@ -1,186 +1,340 @@
 .cards {
-  display: flex;
-  flex-wrap: wrap; /* Ensures wrapping of cards on smaller screens */
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem; /* Added gap for spacing between cards */
-  width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+
+    width: 100%;
 }
 
 .card {
-  background-color: #f4f6f6;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  min-width: 30%; /* Adjusted to fit better in the row */
-  padding: 1rem 0;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Added shadow for better visual separation */
-  transition: all 0.3s ease;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 1rem;
+
+    border-radius: 1.4rem;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px); /* Added hover effect for interactivity */
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(134, 239, 172, 0.34);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
 }
 
 .cardBottom {
-  background-color: white;
-  min-width: 95%;
-  border-radius: 10px;
-  padding: 1rem;
-  height: auto;
-  overflow-y: auto;
-  margin-top: 1rem;
+    width: 100%;
+    height: 100%;
+
+    padding: 1rem;
+
+    border-radius: 1.5rem;
+
+    background: rgba(3, 31, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    overflow-y: auto;
 }
 
-.cardBottom p {
-  color: #999999;
-  margin-bottom: 20px;
+.cardBottom > p {
+    width: 100%;
+
+    margin: 0;
+    padding: 1rem;
+
+    text-align: center;
+    color: rgba(255, 255, 255, 0.62);
+
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+
+    font-weight: 700;
 }
 
 .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+
+    border-radius: 1.2rem;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.container:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(125, 211, 252, 0.34);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
 }
 
 .container h1 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
+    width: 100%;
+    margin: 0 0 0.55rem;
+
+    color: #ffffff;
+    font-size: 1.08rem;
+    font-weight: 900;
 }
 
 .container p {
-  color: #555;
+    width: 100%;
+    margin: 0.25rem 0;
+
+    color: rgba(255, 255, 255, 0.64);
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
 .container button {
-  background-color: #099a4f;
-  height: 2.5rem;
-  cursor: pointer;
-  border-radius: 5px;
-  padding: 0.5rem;
-  display: inline-block;
-  align-self: center;
-  transition: background-color 0.3s ease;
+    border: none;
+    outline: none;
+
+    min-height: 2.5rem;
+    padding: 0.7rem 1rem;
+
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    color: #052e27;
+    background: linear-gradient(90deg, #86efac, #22d3ee);
+
+    font-size: 0.85rem;
+    font-weight: 900;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
 }
 
 .container button:hover {
-  background-color: #08743c; /* Hover effect for the delete button */
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 35px rgba(16, 185, 129, 0.22);
 }
 
 .containerDiv {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
 }
 
 .closeIcon {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  margin: 0.5rem 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    margin: 0.5rem 0;
 }
 
 .closeIconImg {
-  cursor: pointer;
+    cursor: pointer;
+    opacity: 0.7;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.closeIconImg:hover {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.08);
 }
 
 .newDonation2 {
-  position: fixed;
-  height: 100vh;
-  width: 100vw;
-  z-index: 10;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1.5rem;
+
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .newDonation2 .newDonationDiv {
-  background-color: #ededed;
-  height: 70%;
-  min-width: 45%;
-  padding: 0 2rem;
-  border-radius: 10px;
+    width: min(100%, 620px);
+    max-height: 88vh;
+
+    padding: 1.5rem;
+
+    border-radius: 2rem;
+
+    background:
+        linear-gradient(180deg, rgba(7, 28, 24, 0.96), rgba(10, 47, 41, 0.96));
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 35px 100px rgba(0, 0, 0, 0.42);
+
+    overflow-y: auto;
 }
 
 .newDonationDiv form {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
 }
 
 .newDonationDiv form input {
-  color: black;
-  padding: 0.5rem;
-  border: 1px solid #d7d2d2;
-  border-radius: 5px;
+    width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1rem;
+    outline: none;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.newDonationDiv .donationType label {
-  color: black;
-  cursor: pointer;
-  user-select: none;
-  margin: 1rem 0;
-}
-
-.newDonationDiv .donationType label input {
-  margin-left: 1rem;
+.newDonationDiv form input:focus {
+    border-color: rgba(134, 239, 172, 0.75);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
 }
 
 .newDonationDiv .donationType {
-  color: black;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    color: #ffffff;
+}
+
+.newDonationDiv .donationType label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    cursor: pointer;
+    user-select: none;
+
+    font-weight: 700;
+}
+
+.newDonationDiv .donationType label input {
+    width: auto;
+    margin: 0;
+    accent-color: #22c55e;
 }
 
 .wastage {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border: dashed 1px #d7d2d2;
-  min-height: 10rem;
+    min-height: 10rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1rem;
+
+    border-radius: 1.3rem;
+    border: 1px dashed rgba(134, 239, 172, 0.38);
+
+    background: rgba(16, 185, 129, 0.08);
+
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.cardBottom::-webkit-scrollbar,
+.newDonationDiv::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cardBottom::-webkit-scrollbar-track,
+.newDonationDiv::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cardBottom::-webkit-scrollbar-thumb,
+.newDonationDiv::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+}
+
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
-  .cards {
-    flex-direction: column;
-    gap: 1rem;
-  }
+    .cards {
+        grid-template-columns: 1fr;
+    }
 
-  .card {
-    min-width: 100%;
-    margin-left: 0;
-  }
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-  .cardBottom {
-    height: auto;
-    margin-top: 1rem;
-  }
+    .container button {
+        width: 100%;
+    }
 
-  .container button {
-    width: 100%; /* Make the button take full width on mobile */
-    margin-top: 1rem;
-  }
+    .newDonation2 .newDonationDiv {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 1.5rem;
+    }
 
-  .newDonation2 .newDonationDiv {
-    min-width: 80%;
-    padding: 1rem;
-  }
-
-  .containerDiv {
-    margin-top: 1rem; /* Ensure proper spacing for smaller screens */
-  }
-}
-
-@media (min-width: 1440px) {
-  .main {
-    padding: 0 5rem;
-  }
+    .newDonationDiv .donationType {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

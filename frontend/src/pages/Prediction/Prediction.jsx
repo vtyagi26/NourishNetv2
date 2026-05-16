@@ -233,7 +233,7 @@ const Prediction = () => {
                             <option value={"moderate"}>Moderate</option>
                         </select>
                     </div>
-                    <button>Submit</button>
+                    <button type="submit">Predict Wastage</button>
                     {wastage && (
                         <p
                             className={classes.wastage}

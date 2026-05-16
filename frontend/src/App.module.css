@@ -1,77 +1,346 @@
 .landingPage {
-    display: flex;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.16), transparent 35%),
+        linear-gradient(135deg, #071c18 0%, #0f2f29 45%, #09211f 100%);
+    color: #ffffff;
+}
+
+.backgroundGlowOne,
+.backgroundGlowTwo {
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.backgroundGlowOne {
+    top: 8%;
+    left: 8%;
+    background-color: rgba(16, 185, 129, 0.45);
+}
+
+.backgroundGlowTwo {
+    right: 6%;
+    bottom: 8%;
+    background-color: rgba(14, 165, 233, 0.35);
+}
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 7rem 7vw 4rem;
+    position: relative;
+    z-index: 1;
 }
 
 .left {
-    min-width: 50%;
-    height: 100vh;
-}
-.left1 {
-    background-image: url('./assets/images/landingpage/back.png');
-    background-size: auto 100%; /* Maintain aspect ratio and cover entire height */
-    background-position: center; /* Center the background image horizontally */
-    background-repeat: no-repeat; 
-}
-.left2 {
-    background-image: url('./assets/favicon.png');
-    background-size: auto 100%; /* Maintain aspect ratio and cover entire height */
-    background-position: center; /* Center the background image horizontally */
-    background-repeat: no-repeat;
+    max-width: 720px;
 }
 
-.right {
-    min-width: 50%;
-    height: 100%;
-    height: 100vh;
-    background-image: url('./assets/images/landingpage/3.png');
-    padding: 5rem;
-    filter:contrast(90%);
-    filter: saturate(90%);
+.badge {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(14px);
+    font-weight: 600;
+    color: #dffdf3;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
-.right h1 center {
-    font-weight: bolder;
-    font-size: 4rem;
+.left h1 {
+    font-size: clamp(3rem, 7vw, 6.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+    margin: 0;
+    font-weight: 900;
+}
+
+.left h1 span {
+    background: linear-gradient(90deg, #86efac, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 620px;
+    margin: 1.6rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin: 2rem 0;
-    color: rgb(255, 255, 255);
 }
 
-.right p {
-    color: rgb(255, 255, 255);
-    font-weight: bold;
-    font-size: 1.4rem;
-    margin: 2rem 0;
-    max-width: 85%;
-    /* background-color: rgba(150, 79, 97, 0); */
+.stats div {
+    min-width: 145px;
+    padding: 1rem 1.2rem;
+    border-radius: 1.3rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.right img {
-    position: absolute;
-    right: 0;
-    bottom: 0;
+.stats div:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.16);
 }
 
-.right button {
-    background-color: #0387b3ce;
+.stats h3 {
+    margin: 0;
+    font-size: 1.55rem;
+    color: #bbf7d0;
+}
+
+.stats p {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .btnContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
     margin-top: 2rem;
 }
-.btnContainer button {
-    align-self: flex-start;
-    width: 15rem;
-    padding: 1.5rem 0;
-    border-radius: 10px;
+
+.actionBtn {
+    min-height: 150px;
+    padding: 1.15rem;
+    border: 0;
+    border-radius: 1.5rem;
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    color: #ffffff;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(16px);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
 }
-.btnContainer button:hover {
-    transition: transform 0.3s ease-in-out;
-    transform: scale(1.05);
-    color: black;
-    background-color: aliceblue;
+
+.actionBtn:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(134, 239, 172, 0.7);
+    box-shadow: 0 24px 60px rgba(16, 185, 129, 0.22);
+    background:
+        linear-gradient(135deg, rgba(34, 197, 94, 0.28), rgba(14, 165, 233, 0.18));
+}
+
+.actionBtn:active {
+    transform: translateY(-3px) scale(0.99);
+}
+
+.btnIcon {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 1.5rem;
+    margin-bottom: 1.1rem;
+}
+
+.actionBtn strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
+}
+
+.actionBtn small {
+    display: block;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.45;
+}
+
+.right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imageCard {
+    width: min(100%, 520px);
+    height: 650px;
+    border-radius: 2.4rem;
+    position: relative;
+    overflow: hidden;
+    background-image: url("./assets/images/landingpage/back.png");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transform: rotate(1.5deg);
+    animation: floatImage 5s ease-in-out infinite;
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(4, 47, 46, 0.05), rgba(4, 47, 46, 0.75)),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.2), transparent 35%);
+}
+
+.floatingCardTop,
+.floatingCardBottom {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 280px;
+    padding: 1rem;
+    border-radius: 1.3rem;
+    background: rgba(3, 31, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+.floatingCardTop {
+    top: 2rem;
+    left: -2rem;
+}
+
+.floatingCardBottom {
+    right: -2rem;
+    bottom: 2rem;
+}
+
+.floatingCardTop span,
+.floatingCardBottom span {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(34, 197, 94, 0.22);
+    font-size: 1.4rem;
+}
+
+.floatingCardTop strong,
+.floatingCardBottom strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.floatingCardTop p,
+.floatingCardBottom p {
+    margin: 0.2rem 0 0;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0) rotate(1.5deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(1.5deg);
+    }
+    100% {
+        transform: translateY(0) rotate(1.5deg);
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 6.5rem;
+    }
+
+    .right {
+        justify-content: flex-start;
+    }
+
+    .imageCard {
+        width: 100%;
+        height: 420px;
+        transform: none;
+    }
+
+    .floatingCardTop {
+        left: 1rem;
+    }
+
+    .floatingCardBottom {
+        right: 1rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero {
+        padding: 6rem 1.2rem 2rem;
+        gap: 2rem;
+    }
+
+    .description {
+        font-size: 1rem;
+    }
+
+    .btnContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .actionBtn {
+        min-height: auto;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .imageCard {
+        height: 360px;
+        border-radius: 1.7rem;
+    }
+
+    .floatingCardTop,
+    .floatingCardBottom {
+        width: calc(100% - 2rem);
+        left: 1rem;
+        right: 1rem;
+    }
+
+    .floatingCardTop {
+        top: 1rem;
+    }
+
+    .floatingCardBottom {
+        bottom: 1rem;
+    }
 }
