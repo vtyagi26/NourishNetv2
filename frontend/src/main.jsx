@@ -1,61 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
+import { BrowserRouter } from "react-router-dom";
+import {
+    QueryClient,
+    QueryClientProvider,
+} from "@tanstack/react-query";
+
+import App from "./App";
 import "./index.css";
 
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+const queryClient = new QueryClient();
 
-import Signup from "./pages/Authentication/Signup.jsx";
-import AvailableRestaurants from "./pages/AvailableRestaurants/AvailableRestaurants.jsx";
-import DonationRequests from "./pages/DonationRequests/DonationRequests.jsx";
-import TopNavbar from "./pages/TopNavbar/TopNavbar.jsx";
-import SideNavbar from "./pages/SideNavbar/SideNavbar.jsx";
-import Prediction from "./pages/Prediction/Prediction.jsx";
-
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-    errorElement: <div>404 Not Found</div>,
-  },
-  {
-    path: "/signup",
-    element: (
-      <>
-        <TopNavbar showNavbar={true} />
-        <Signup />
-      </>
-    ),
-  },
-  {
-    path: "/prediction",
-    element: (
-      <>
-        <TopNavbar showNavbar={true} />
-        <Prediction />
-      </>
-    ),
-  },
-  {
-    path: "/availablerestaurants/:profileId",
-    element: (
-      <>
-        <AvailableRestaurants />
-      </>
-    ),
-  },
-  {
-    path: "/donationrequests/:profileId",
-    element: (
-      <>
-        <TopNavbar showNavbar={true} />
-        <SideNavbar showNavbar={true} />
-        <DonationRequests />
-      </>
-    ),
-  },
-]);
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <RouterProvider router={router} />
+ReactDOM.createRoot(
+    document.getElementById("root")
+).render(
+    <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    </QueryClientProvider>
 );

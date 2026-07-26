@@ -1,7 +1,98 @@
-frontend/node_modules
-ML/.ipynb_checkpoints
-ML/myenv
-ML/__pycache__
-ML/routes/__pycache__
-ML/venv
-*.env
+# =========================
+# Node.js
+# =========================
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+.vite/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+myenv/
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+**/myenv/
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Cache
+# =========================
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# =========================
+# Databases
+# =========================
+*.sqlite3
+*.sqlite
+*.db
+
+# =========================
+# Runtime
+# =========================
+*.pid
+*.seed
+
+# =========================
+# Uploads (optional)
+# =========================
+uploads/
+media/
+
+# =========================
+# Misc
+# =========================
+*.tmp
+*.temp
