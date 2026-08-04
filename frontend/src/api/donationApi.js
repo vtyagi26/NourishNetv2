@@ -81,3 +81,8 @@ export const deleteDonation = async(id)=>{
     return response.data;
 
 };
+
+export const getRestaurantStats = async () => {
+    const response = await api.get("/donations/stats/my");
+    return response.data;
+};

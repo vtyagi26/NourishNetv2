@@ -1,11 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { getCompletedDeliveries15Days } from "../../api/deliveryApi";
 import { motion } from "framer-motion";
-import { Bike, Map, PackageCheck, ArrowRight } from "lucide-react";
+import { Bike, Map, PackageCheck, ArrowRight, Award, Package, Utensils, Leaf, CheckCircle2 } from "lucide-react";
 
 const VolunteerDashboard = () => {
     const { user } = useAuth();
+    const [deliveries, setDeliveries] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetchCompletedStats();
+        const interval = setInterval(fetchCompletedStats, 3000);
+        window.addEventListener("focus", fetchCompletedStats);
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener("focus", fetchCompletedStats);
+        };
+    }, []);
+
+    const fetchCompletedStats = async () => {
+        try {
+            const data = await getCompletedDeliveries15Days();
+            setDeliveries(data || []);
+        } catch (err) {
+            console.error("Failed to fetch volunteer stats:", err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const completedCount = deliveries.length;
+    const totalFoodKg = deliveries.reduce((acc, d) => acc + (d.claim?.donation?.quantity || 0), 0);
+    const mealsServed = Math.round(totalFoodKg * 2);
+    const co2SavedKg = (totalFoodKg * 2.5).toFixed(1);
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -31,7 +60,7 @@ const VolunteerDashboard = () => {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="mb-16"
+                    className="mb-12"
                 >
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-orange-500 to-rose-500 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.3)] mb-6">
                         <Bike className="text-white" size={32} />
@@ -44,6 +73,47 @@ const VolunteerDashboard = () => {
                     </p>
                 </motion.div>
 
+                {/* Live Stats Impact Row */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12"
+                >
+                    <div className="bg-[#0A1120]/80 border border-white/10 p-6 rounded-2xl backdrop-blur-xl">
+                        <div className="flex items-center gap-3 text-orange-400 mb-2">
+                            <Award size={20} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Completed (15 Days)</span>
+                        </div>
+                        <h3 className="text-3xl font-extrabold text-white">{completedCount}</h3>
+                    </div>
+
+                    <div className="bg-[#0A1120]/80 border border-white/10 p-6 rounded-2xl backdrop-blur-xl">
+                        <div className="flex items-center gap-3 text-emerald-400 mb-2">
+                            <Package size={20} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Food Delivered</span>
+                        </div>
+                        <h3 className="text-3xl font-extrabold text-white">{totalFoodKg.toFixed(1)} <span className="text-lg font-normal text-slate-400">kg</span></h3>
+                    </div>
+
+                    <div className="bg-[#0A1120]/80 border border-white/10 p-6 rounded-2xl backdrop-blur-xl">
+                        <div className="flex items-center gap-3 text-amber-400 mb-2">
+                            <Utensils size={20} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Meals Provided</span>
+                        </div>
+                        <h3 className="text-3xl font-extrabold text-white">~{mealsServed}</h3>
+                    </div>
+
+                    <div className="bg-[#0A1120]/80 border border-white/10 p-6 rounded-2xl backdrop-blur-xl">
+                        <div className="flex items-center gap-3 text-teal-400 mb-2">
+                            <Leaf size={20} />
+                            <span className="text-xs font-bold uppercase tracking-wider">CO₂ Offset</span>
+                        </div>
+                        <h3 className="text-3xl font-extrabold text-white">{co2SavedKg} <span className="text-lg font-normal text-slate-400">kg</span></h3>
+                    </div>
+                </motion.div>
+
+                {/* Dashboard Action Cards */}
                 <motion.div 
                     variants={containerVariants}
                     initial="hidden"
@@ -58,9 +128,9 @@ const VolunteerDashboard = () => {
                                 <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 group-hover:border-orange-500/30 transition-all duration-300">
                                     <PackageCheck className="text-orange-400" size={28} />
                                 </div>
-                                <h3 className="text-2xl font-bold text-white mb-3">My Deliveries</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Assigned Deliveries</h3>
                                 <p className="text-slate-400 leading-relaxed mb-8 flex-grow">
-                                    View assigned food pickups, delivery routes, and drop-off instructions.
+                                    View assigned food pickups, accept/reject requests, and update live location statuses.
                                 </p>
                                 <Link 
                                     to="/volunteer/deliveries"
@@ -73,23 +143,23 @@ const VolunteerDashboard = () => {
                         </div>
                     </motion.div>
 
-                    {/* Live Tracking */}
+                    {/* Completed History */}
                     <motion.div variants={itemVariants}>
                         <div className="group relative h-full rounded-[2rem] bg-gradient-to-b from-white/10 to-transparent p-px transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(244,63,94,0.2)]">
                             <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-b from-rose-500/0 to-rose-500/0 group-hover:from-rose-500/10 transition-colors duration-500" />
                             <div className="relative h-full flex flex-col rounded-[31px] bg-[#0A1120] backdrop-blur-xl p-8 lg:p-10 border border-white/5">
                                 <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-rose-500/20 group-hover:border-rose-500/30 transition-all duration-300">
-                                    <Map className="text-rose-400" size={28} />
+                                    <CheckCircle2 className="text-rose-400" size={28} />
                                 </div>
-                                <h3 className="text-2xl font-bold text-white mb-3">Live Tracking</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Completed Deliveries (15 Days)</h3>
                                 <p className="text-slate-400 leading-relaxed mb-8 flex-grow">
-                                    Activate your GPS to allow NGOs and restaurants to track your active delivery status.
+                                    Inspect your verified delivery log, destination addresses, and total food delivered over the last 15 days.
                                 </p>
                                 <Link 
-                                    to="/volunteer/deliveries"
+                                    to="/volunteer/completed-deliveries"
                                     className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
                                 >
-                                    Start Tracking
+                                    View History Log
                                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform opacity-70" />
                                 </Link>
                             </div>

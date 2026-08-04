@@ -10,13 +10,18 @@ const MyDonations = () => {
 
     useEffect(() => {
         fetchDonations();
+        const interval = setInterval(fetchDonations, 3000);
+        window.addEventListener("focus", fetchDonations);
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener("focus", fetchDonations);
+        };
     }, []);
 
     const fetchDonations = async () => {
         try {
-            // FIX: Removed the double .data extraction
             const data = await getMyDonations();
-            setDonations(data || []); // Fallback to empty array just in case
+            setDonations(data || []);
         } catch (err) {
             console.log(err);
         } finally {

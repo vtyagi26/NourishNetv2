@@ -10,7 +10,8 @@ from app.models.delivery import Delivery
 from app.schemas.delivery import (
     DeliveryResponse,
     LocationUpdate,
-    DeliveryCreate
+    DeliveryCreate,
+    AssignVolunteerRequest
 )
 
 from app.services.delivery_service import (
@@ -20,14 +21,28 @@ from app.services.delivery_service import (
     update_location,
     complete_delivery,
     accept_delivery,
-    accept_delivery,  # Just keeping imports clean
-    reject_delivery
+    reject_delivery,
+    get_completed_deliveries_15_days
 )
 
 router = APIRouter(
     prefix="/deliveries",
     tags=["Deliveries"]
 )
+
+
+# ---------------------------------------
+# Completed Deliveries (Last 15 Days Only)
+# ---------------------------------------
+@router.get(
+    "/completed-15-days",
+    response_model=list[DeliveryResponse]
+)
+def completed_15_days(
+    db: Session = Depends(get_db),
+    volunteer: User = Depends(get_current_user)
+):
+    return get_completed_deliveries_15_days(db, volunteer)
 
 
 # ---------------------------------------
@@ -42,6 +57,12 @@ def create_or_update(
     
     if existing_delivery:
         existing_delivery.volunteer_id = delivery_in.volunteer_id
+        if delivery_in.destination_address:
+            existing_delivery.destination_address = delivery_in.destination_address
+        if delivery_in.dest_lat is not None:
+            existing_delivery.dest_lat = delivery_in.dest_lat
+        if delivery_in.dest_lng is not None:
+            existing_delivery.dest_lng = delivery_in.dest_lng
         existing_delivery.status = "ASSIGNED"
         db.commit()
         db.refresh(existing_delivery)
@@ -50,6 +71,9 @@ def create_or_update(
     new_delivery = Delivery(
         claim_id=delivery_in.claim_id,
         volunteer_id=delivery_in.volunteer_id,
+        destination_address=delivery_in.destination_address,
+        dest_lat=delivery_in.dest_lat or 0.0,
+        dest_lng=delivery_in.dest_lng or 0.0,
         current_lat=0.0,
         current_lng=0.0,
         status="ASSIGNED"
@@ -71,13 +95,15 @@ def create_or_update(
 )
 def assign(
     delivery_id: int,
+    data: AssignVolunteerRequest,
     db: Session = Depends(get_db),
-    volunteer: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user)
 ):
     return assign_volunteer(
         db,
         delivery_id,
-        volunteer
+        data.volunteer_id,
+        current_user
     )
 
 

@@ -1,9 +1,9 @@
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from fastapi import HTTPException
 
 from app.models.claim import Claim, ClaimStatus
 from app.models.donation import Donation, DonationStatus
-from app.models.user import User
+from app.models.user import User, UserRole
 from app.models.delivery import Delivery, DeliveryStatus
 
 from app.schemas.claim import ClaimCreate
@@ -18,6 +18,12 @@ def create_claim(
     claim: ClaimCreate,
     ngo: User
 ):
+
+    if ngo.role != UserRole.NGO:
+        raise HTTPException(
+            status_code=403,
+            detail="Only NGOs can claim food donations"
+        )
 
     donation = db.query(Donation).filter(
         Donation.id == claim.donation_id
@@ -59,7 +65,13 @@ def create_claim(
 
     db.refresh(db_claim)
 
-    return db_claim
+    # Eager load relationships to guarantee smooth serialization in FastAPI
+    full_claim = db.query(Claim).options(
+        joinedload(Claim.donation),
+        joinedload(Claim.delivery)
+    ).filter(Claim.id == db_claim.id).first()
+
+    return full_claim or db_claim
 
 
 # ------------------------------------
@@ -71,9 +83,12 @@ def get_my_claims(
     ngo: User
 ):
 
-    return db.query(Claim).filter(
+    return db.query(Claim).options(
+        joinedload(Claim.donation),
+        joinedload(Claim.delivery)
+    ).filter(
         Claim.ngo_id == ngo.id
-    ).all()
+    ).order_by(Claim.created_at.desc()).all()
 
 
 # ------------------------------------
@@ -199,3 +214,56 @@ def complete_claim(
     db.refresh(claim)
 
     return claim
+
+
+# ------------------------------------
+# NGO Completed Claims History
+# ------------------------------------
+def get_ngo_completed_claims(db: Session, ngo: User):
+    claims = db.query(Claim).filter(
+        Claim.ngo_id == ngo.id,
+        Claim.status == ClaimStatus.COMPLETED
+    ).order_by(Claim.created_at.desc()).all()
+    
+    total_food_received = 0.0
+    restaurant_summary = {}
+    history_items = []
+
+    for c in claims:
+        qty = c.donation.quantity if c.donation else 0.0
+        total_food_received += qty
+        
+        rest_name = c.donation.restaurant.name if (c.donation and c.donation.restaurant) else "Partner Restaurant"
+        food_name = c.donation.food_name if c.donation else f"Claim #{c.id}"
+        food_type = c.donation.food_type if c.donation else "General Surplus"
+        vol_name = c.delivery.volunteer.name if (c.delivery and c.delivery.volunteer) else "Volunteer Partner"
+        
+        if rest_name not in restaurant_summary:
+            restaurant_summary[rest_name] = {
+                "restaurant_name": rest_name,
+                "total_kg": 0.0,
+                "claims_count": 0
+            }
+        restaurant_summary[rest_name]["total_kg"] += qty
+        restaurant_summary[rest_name]["claims_count"] += 1
+
+        history_items.append({
+            "claim_id": c.id,
+            "donation_id": c.donation_id,
+            "food_name": food_name,
+            "food_type": food_type,
+            "quantity": qty,
+            "restaurant_name": rest_name,
+            "volunteer_name": vol_name,
+            "pickup_address": c.donation.pickup_address if c.donation else "Pending",
+            "destination_address": c.delivery.destination_address if (c.delivery and c.delivery.destination_address) else "NGO Distribution Center",
+            "completed_at": c.created_at
+        })
+
+    return {
+        "total_claims": len(claims),
+        "total_food_received_kg": round(total_food_received, 2),
+        "meals_distributed": int(total_food_received * 2),
+        "restaurant_breakdown": list(restaurant_summary.values()),
+        "completed_history": history_items
+    }

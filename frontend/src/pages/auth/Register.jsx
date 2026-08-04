@@ -145,9 +145,7 @@ const Register = () => {
                             >
                                 <option value="RESTAURANT">Restaurant Partner</option>
                                 <option value="NGO">NGO / Non-Profit</option>
-                                <option value="FOOD_BANK">Food Bank</option>
                                 <option value="VOLUNTEER">Volunteer</option>
-                                <option value="ADMIN">Administrator</option>
                             </select>
                             {/* Custom dropdown arrow */}
                             <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-500">

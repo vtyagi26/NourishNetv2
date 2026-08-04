@@ -31,11 +31,23 @@ from app.models.notification import Notification
 
 
 
-# Create Database Tables
+from sqlalchemy import text
 
-Base.metadata.create_all(
-    bind=engine
-)
+# Create Database Tables
+Base.metadata.create_all(bind=engine)
+
+# Auto-migration: Ensure new columns exist on existing PostgreSQL tables
+try:
+    with engine.connect() as conn:
+        conn.execute(text("""
+            ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS destination_address VARCHAR;
+            ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS dest_lat FLOAT;
+            ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS dest_lng FLOAT;
+        """))
+        conn.commit()
+        print("✅ Database migration complete: deliveries columns verified.")
+except Exception as e:
+    print(f"⚠️ Migration note: {e}")
 
 
 
@@ -51,33 +63,44 @@ app = FastAPI(
 
 
 
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
 # CORS
-
 app.add_middleware(
-
     CORSMiddleware,
-
     allow_origins=[
-
         "http://localhost:5173",
-
-        "http://127.0.0.1:5173"
-
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
     ],
-
+    allow_origin_regex=r"http://.*",
     allow_credentials=True,
-
     allow_methods=["*"],
-
-    allow_headers=["*"]
-
+    allow_headers=["*"],
+    expose_headers=["*"]
 )
 
-
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    print(f"🔥 UNHANDLED SERVER EXCEPTION on {request.url}: {exc}")
+    import traceback
+    traceback.print_exc()
+    origin = request.headers.get("origin") or "*"
+    return JSONResponse(
+        status_code=500,
+        content={"detail": str(exc)},
+        headers={
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+            "Access-Control-Allow-Methods": "*",
+            "Access-Control-Allow-Headers": "*"
+        }
+    )
 
 @app.on_event("startup")
 def startup():
-
     print("🚀 NourishNet Backend Started")
 
 

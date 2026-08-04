@@ -20,7 +20,8 @@ from app.services.donation_service import (
     get_my_donations,
     get_donation,
     update_donation,
-    delete_donation
+    delete_donation,
+    get_restaurant_stats
 )
 
 
@@ -31,6 +32,17 @@ router = APIRouter(
     tags=["Donations"]
 
 )
+
+
+# ----------------------------------------
+# Restaurant Donation Stats
+# ----------------------------------------
+@router.get("/stats/my")
+def stats_my(
+    db: Session = Depends(get_db),
+    restaurant: User = Depends(get_current_user)
+):
+    return get_restaurant_stats(db, restaurant)
 
 
 

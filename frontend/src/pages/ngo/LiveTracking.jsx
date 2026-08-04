@@ -83,7 +83,13 @@ const LiveTracking = () => {
                     </div>
 
                     <div className="rounded-2xl overflow-hidden border border-white/10 relative">
-                        <TrackingMap latitude={coords.latitude} longitude={coords.longitude} />
+                        <TrackingMap 
+                            latitude={coords.latitude} 
+                            longitude={coords.longitude} 
+                            destLatitude={delivery?.dest_lat || delivery?.claim?.donation?.latitude}
+                            destLongitude={delivery?.dest_lng || delivery?.claim?.donation?.longitude}
+                            destinationAddress={delivery?.destination_address || delivery?.claim?.donation?.pickup_address}
+                        />
                     </div>
 
                     {delivery?.status === "COMPLETED" || delivery?.status === "DELIVERED" ? (

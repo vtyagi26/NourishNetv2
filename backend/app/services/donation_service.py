@@ -100,7 +100,7 @@ def get_available_donations(
 
     return db.query(Donation).filter(
         Donation.status == DonationStatus.AVAILABLE
-    ).all()
+    ).order_by(Donation.expiry_time.asc()).all()
 
 
 
@@ -238,4 +238,67 @@ def delete_donation(
 
     return {
         "message":"Donation deleted"
+    }
+
+
+# ----------------------------------------
+# Restaurant Stats (STRICTLY Completed Deliveries Only)
+# ----------------------------------------
+def get_restaurant_stats(db: Session, restaurant: User):
+    all_donations = db.query(Donation).filter(Donation.restaurant_id == restaurant.id).all()
+    
+    # Filter donations strictly marked as DELIVERED by volunteer
+    completed_donations = [d for d in all_donations if d.status == DonationStatus.DELIVERED]
+    
+    total_food_saved_kg = sum(d.quantity for d in completed_donations)
+    meals_provided = int(total_food_saved_kg * 2)
+    
+    locations_map = {}
+    completed_list = []
+
+    for d in completed_donations:
+        claim = d.claim
+        vol_name = "Volunteer Partner"
+        ngo_name = "NGO Partner"
+        dest_addr = d.pickup_address or "Delivery Destination"
+
+        if claim:
+            if claim.ngo:
+                ngo_name = claim.ngo.name
+            if claim.delivery:
+                if claim.delivery.volunteer:
+                    vol_name = claim.delivery.volunteer.name
+                if claim.delivery.destination_address:
+                    dest_addr = claim.delivery.destination_address
+
+        key = f"{ngo_name} - {dest_addr}"
+        if key not in locations_map:
+            locations_map[key] = {
+                "ngo_name": ngo_name,
+                "destination_address": dest_addr,
+                "total_kg": 0.0,
+                "count": 0,
+                "last_delivered": d.created_at
+            }
+        locations_map[key]["total_kg"] += d.quantity
+        locations_map[key]["count"] += 1
+
+        completed_list.append({
+            "donation_id": d.id,
+            "food_name": d.food_name,
+            "food_type": d.food_type,
+            "quantity": d.quantity,
+            "ngo_name": ngo_name,
+            "volunteer_name": vol_name,
+            "destination_address": dest_addr,
+            "delivered_at": d.created_at
+        })
+
+    return {
+        "total_created_donations": len(all_donations),
+        "completed_count": len(completed_donations),
+        "total_food_saved_kg": round(total_food_saved_kg, 2),
+        "meals_provided": meals_provided,
+        "locations_breakdown": list(locations_map.values()),
+        "completed_history": completed_list
     }

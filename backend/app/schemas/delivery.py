@@ -1,6 +1,8 @@
 from pydantic import BaseModel
 from datetime import datetime
 from enum import Enum
+from typing import Optional
+from app.schemas.user import UserResponse
 
 
 class DeliveryStatus(str, Enum):
@@ -14,8 +16,19 @@ class DeliveryStatus(str, Enum):
 # Assign / Create Delivery
 # ----------------------
 class DeliveryCreate(BaseModel):
-    claim_id: int
-    volunteer_id: int | None = None  # Made optional so it doesn't fail if assigned later
+    claim_id: Optional[int] = None
+    volunteer_id: Optional[int] = None
+    destination_address: Optional[str] = None
+    dest_lat: Optional[float] = None
+    dest_lng: Optional[float] = None
+
+
+class AssignVolunteerRequest(BaseModel):
+    volunteer_id: int
+    claim_id: Optional[int] = None
+    destination_address: Optional[str] = None
+    dest_lat: Optional[float] = None
+    dest_lng: Optional[float] = None
 
 
 # ----------------------
@@ -24,7 +37,7 @@ class DeliveryCreate(BaseModel):
 class LocationUpdate(BaseModel):
     current_lat: float
     current_lng: float
-    status: DeliveryStatus | None = None
+    status: Optional[DeliveryStatus] = None
 
 
 # ----------------------
@@ -33,11 +46,15 @@ class LocationUpdate(BaseModel):
 class DeliveryResponse(BaseModel):
     id: int
     claim_id: int
-    volunteer_id: int | None = None  # Optional here too, just in case
-    current_lat: float
-    current_lng: float
+    volunteer_id: Optional[int] = None
+    current_lat: Optional[float] = 0.0
+    current_lng: Optional[float] = 0.0
+    destination_address: Optional[str] = None
+    dest_lat: Optional[float] = 0.0
+    dest_lng: Optional[float] = 0.0
     status: DeliveryStatus
-    created_at: datetime
+    created_at: Optional[datetime] = None
+    volunteer: Optional[UserResponse] = None
 
     class Config:
         from_attributes = True

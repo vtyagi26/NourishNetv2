@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
+from datetime import datetime, timedelta
 
 from app.models.delivery import (
     Delivery,
@@ -10,6 +11,16 @@ from app.models.user import (
     UserRole
 )
 from app.models.claim import Claim, ClaimStatus
+from app.models.donation import Donation, DonationStatus
+
+
+def get_completed_deliveries_15_days(db: Session, volunteer: User):
+    cutoff_date = datetime.utcnow() - timedelta(days=15)
+    return db.query(Delivery).filter(
+        Delivery.volunteer_id == volunteer.id,
+        Delivery.status == DeliveryStatus.DELIVERED,
+        Delivery.created_at >= cutoff_date
+    ).order_by(Delivery.created_at.desc()).all()
 
 
 # --------------------------------------
@@ -18,12 +29,13 @@ from app.models.claim import Claim, ClaimStatus
 def assign_volunteer(
     db: Session,
     delivery_id: int,
-    volunteer: User
+    volunteer_id: int,
+    current_user: User
 ):
-    if volunteer.role != UserRole.VOLUNTEER:
+    if current_user.role != UserRole.NGO and current_user.role != UserRole.ADMIN:
         raise HTTPException(
             status_code=403,
-            detail="Only volunteers can accept deliveries"
+            detail="Only NGOs can assign volunteers to deliveries"
         )
 
     delivery = db.query(Delivery).filter(
@@ -36,19 +48,29 @@ def assign_volunteer(
             detail="Delivery not found"
         )
 
-    if delivery.volunteer_id is not None:
+    assigned_user = db.query(User).filter(User.id == volunteer_id).first()
+    if not assigned_user or assigned_user.role != UserRole.VOLUNTEER:
         raise HTTPException(
             status_code=400,
-            detail="Volunteer already assigned"
+            detail="Selected user is not a valid volunteer"
         )
 
-    delivery.volunteer_id = volunteer.id
+    delivery.volunteer_id = assigned_user.id
+    delivery.volunteer = assigned_user
     delivery.status = DeliveryStatus.ASSIGNED
+
+    if delivery.claim:
+        delivery.claim.status = ClaimStatus.REQUESTED
 
     db.commit()
     db.refresh(delivery)
 
-    return delivery
+    full_delivery = db.query(Delivery).options(
+        joinedload(Delivery.volunteer),
+        joinedload(Delivery.claim)
+    ).filter(Delivery.id == delivery.id).first()
+
+    return full_delivery or delivery
 
 
 # --------------------------------------
@@ -61,9 +83,28 @@ def accept_delivery(
     delivery = get_delivery(db, delivery_id)
     delivery.status = DeliveryStatus.ON_THE_WAY
     
+    # Auto-release other pending assigned requests for this volunteer back to NGOs
+    if delivery.volunteer_id:
+        other_deliveries = db.query(Delivery).filter(
+            Delivery.volunteer_id == delivery.volunteer_id,
+            Delivery.id != delivery_id,
+            Delivery.status == DeliveryStatus.ASSIGNED
+        ).all()
+        for other in other_deliveries:
+            other.volunteer_id = None
+            other.volunteer = None
+            if other.claim:
+                other.claim.status = ClaimStatus.REQUESTED
+
     db.commit()
     db.refresh(delivery)
-    return delivery
+
+    full_delivery = db.query(Delivery).options(
+        joinedload(Delivery.volunteer),
+        joinedload(Delivery.claim)
+    ).filter(Delivery.id == delivery.id).first()
+
+    return full_delivery or delivery
 
 
 # --------------------------------------
@@ -76,24 +117,24 @@ def reject_delivery(
 ):
     delivery = get_delivery(db, delivery_id)
     
-    # Unassign volunteer and reset status
+    # Unassign volunteer and reset relationship
     delivery.volunteer_id = None
+    delivery.volunteer = None
     delivery.status = DeliveryStatus.ASSIGNED 
     
-    # Safely update parent claim status if it exists
-    try:
-        if hasattr(delivery, "claim") and delivery.claim:
-            delivery.claim.status = ClaimStatus.PENDING
-        elif hasattr(delivery, "claim_id") and delivery.claim_id:
-            claim = db.query(Claim).filter(Claim.id == delivery.claim_id).first()
-            if claim:
-                claim.status = ClaimStatus.PENDING
-    except Exception as e:
-        print("Warning: Could not update parent claim on rejection:", e)
+    if delivery.claim:
+        delivery.claim.status = ClaimStatus.REQUESTED
 
     db.commit()
     db.refresh(delivery)
-    return delivery
+
+    # Pre-fetch eager loaded object cleanly for response model
+    full_delivery = db.query(Delivery).options(
+        joinedload(Delivery.volunteer),
+        joinedload(Delivery.claim)
+    ).filter(Delivery.id == delivery.id).first()
+
+    return full_delivery or delivery
 
 
 # --------------------------------------
@@ -167,7 +208,7 @@ def my_deliveries(
 
 
 # --------------------------------------
-# Complete Delivery (Cascades to Claim)
+# Complete Delivery (Cascades to Claim and Donation)
 # --------------------------------------
 def complete_delivery(
     db: Session,
@@ -177,9 +218,11 @@ def complete_delivery(
 
     delivery.status = DeliveryStatus.DELIVERED
 
-    # Propagate completion to parent Claim so Restaurants and NGOs see it instantly
+    # Propagate completion to parent Claim & Donation so Restaurants and NGOs see it instantly
     if delivery.claim:
         delivery.claim.status = ClaimStatus.COMPLETED
+        if delivery.claim.donation:
+            delivery.claim.donation.status = DonationStatus.DELIVERED
 
     db.commit()
     db.refresh(delivery)

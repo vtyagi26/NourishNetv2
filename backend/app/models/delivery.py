@@ -6,6 +6,8 @@ from sqlalchemy import (
 
     Float,
 
+    String,
+
     ForeignKey,
 
     Enum,
@@ -93,6 +95,36 @@ class Delivery(Base):
         Float,
 
         default=0
+
+    )
+
+
+
+    destination_address = Column(
+
+        String,
+
+        nullable=True
+
+    )
+
+
+
+    dest_lat = Column(
+
+        Float,
+
+        default=0.0
+
+    )
+
+
+
+    dest_lng = Column(
+
+        Float,
+
+        default=0.0
 
     )
 

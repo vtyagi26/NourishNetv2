@@ -31,6 +31,8 @@ class ClaimStatus(str, enum.Enum):
 
     APPROVED="APPROVED"
 
+    PENDING="PENDING"
+
     COMPLETED="COMPLETED"
 
     CANCELLED="CANCELLED"

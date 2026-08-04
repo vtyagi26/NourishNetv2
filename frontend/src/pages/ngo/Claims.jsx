@@ -29,12 +29,15 @@ const Claims = () => {
     const handleClaim = async (donationId) => {
         try {
             await createClaim({ donation_id: donationId });
-            setMessage("Donation claimed successfully");
+            setMessage("Donation claimed successfully! Redirecting to My Claims...");
             loadDonations();
-            setTimeout(() => setMessage(""), 4000); 
+            setTimeout(() => {
+                setMessage("");
+            }, 3000); 
         } catch (err) {
-            console.log(err);
-            setMessage("Unable to claim donation. It might already be claimed.");
+            console.error("Claim error:", err.response?.data || err);
+            const detailMsg = err.response?.data?.detail;
+            setMessage(detailMsg || "Unable to claim donation. It might already be claimed.");
         }
     };
 

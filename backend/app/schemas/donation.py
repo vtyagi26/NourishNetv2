@@ -93,6 +93,8 @@ class DonationUpdate(BaseModel):
 
 
 
+from typing import Optional
+
 # ----------------------
 # Response
 # ----------------------
@@ -109,7 +111,7 @@ class DonationResponse(BaseModel):
     food_name:str
 
 
-    food_type:str
+    food_type:Optional[str] = "General"
 
 
     quantity:float
@@ -118,16 +120,16 @@ class DonationResponse(BaseModel):
     status:DonationStatus
 
 
-    pickup_address:str
+    pickup_address:Optional[str] = None
 
 
-    latitude:float
+    latitude:Optional[float] = 0.0
 
 
-    longitude:float
+    longitude:Optional[float] = 0.0
 
 
-    expiry_time:datetime
+    expiry_time:Optional[datetime] = None
 
 
 

@@ -3,7 +3,7 @@ import { getMyDeliveries, updateLocation, acceptDelivery, rejectDelivery, comple
 import DeliveryCard from "../../components/delivery/DeliveryCard";
 import TrackingMap from "../../components/delivery/TrackingMap";
 import { motion } from "framer-motion";
-import { Truck, Loader2, Inbox, Navigation, CheckCircle } from "lucide-react";
+import { Truck, Loader2, Inbox, Navigation, CheckCircle, Lock } from "lucide-react";
 
 const Deliveries = () => {
     const [deliveries, setDeliveries] = useState([]);
@@ -11,21 +11,34 @@ const Deliveries = () => {
     const [activeTracking, setActiveTracking] = useState({});
     const [liveCoords, setLiveCoords] = useState({});
 
+    // Check if volunteer is currently on an active mission
+    const hasActiveMission = deliveries.some(d => ["ON_THE_WAY", "IN_TRANSIT", "PICKED_UP"].includes(d.status));
+
     useEffect(() => {
         fetchDeliveries();
+
+        const interval = setInterval(() => {
+            fetchDeliveries(true);
+        }, 3000);
+
+        const handleFocus = () => fetchDeliveries(true);
+        window.addEventListener("focus", handleFocus);
+
         return () => {
+            clearInterval(interval);
+            window.removeEventListener("focus", handleFocus);
             Object.values(activeTracking).forEach(watchId => navigator.geolocation.clearWatch(watchId));
         };
     }, []);
 
-    const fetchDeliveries = async () => {
+    const fetchDeliveries = async (isBackground = false) => {
         try {
             const data = await getMyDeliveries();
             setDeliveries(data || []);
         } catch (err) {
             console.error(err);
         } finally {
-            setLoading(false);
+            if (!isBackground) setLoading(false);
         }
     };
 
@@ -141,20 +154,34 @@ const Deliveries = () => {
                                     
                                     <div className="mt-6">
                                         {isPending ? (
-                                            <div className="flex gap-3">
-                                                <button 
-                                                    onClick={() => handleAccept(delivery.id)}
-                                                    className="flex-1 py-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold hover:bg-emerald-500/30 transition-all text-sm"
-                                                >
-                                                    Accept Request
-                                                </button>
-                                                <button 
-                                                    onClick={() => handleReject(delivery.id)}
-                                                    className="flex-1 py-3.5 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 font-bold hover:bg-red-500/30 transition-all text-sm"
-                                                >
-                                                    Reject
-                                                </button>
-                                            </div>
+                                            hasActiveMission ? (
+                                                <div className="flex flex-col gap-2">
+                                                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold flex items-center justify-center gap-2">
+                                                        <Lock size={14} /> Finish active delivery mission first before accepting
+                                                    </div>
+                                                    <button 
+                                                        onClick={() => handleReject(delivery.id)}
+                                                        className="w-full py-2.5 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 font-bold hover:bg-red-500/30 transition-all text-xs"
+                                                    >
+                                                        Decline Request
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <div className="flex gap-3">
+                                                    <button 
+                                                        onClick={() => handleAccept(delivery.id)}
+                                                        className="flex-1 py-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold hover:bg-emerald-500/30 transition-all text-sm"
+                                                    >
+                                                        Accept Request
+                                                    </button>
+                                                    <button 
+                                                        onClick={() => handleReject(delivery.id)}
+                                                        className="flex-1 py-3.5 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 font-bold hover:bg-red-500/30 transition-all text-sm"
+                                                    >
+                                                        Reject
+                                                    </button>
+                                                </div>
+                                            )
                                         ) : isCompleted ? (
                                             <div className="p-3.5 rounded-xl bg-green-500/10 text-green-400 text-center font-bold border border-green-500/20 flex items-center justify-center gap-2 text-sm">
                                                 <CheckCircle size={18} /> Delivery Completed
@@ -181,7 +208,13 @@ const Deliveries = () => {
 
                                                 {(isTracking || lat) && (
                                                     <div className="border border-white/10 rounded-xl overflow-hidden mt-4 relative">
-                                                        <TrackingMap latitude={lat} longitude={lng} />
+                                                        <TrackingMap 
+                                                            latitude={lat} 
+                                                            longitude={lng} 
+                                                            destLatitude={delivery.dest_lat || delivery.claim?.donation?.latitude}
+                                                            destLongitude={delivery.dest_lng || delivery.claim?.donation?.longitude}
+                                                            destinationAddress={delivery.destination_address || delivery.claim?.donation?.pickup_address}
+                                                        />
                                                     </div>
                                                 )}
                                             </div>

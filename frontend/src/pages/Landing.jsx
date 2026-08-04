@@ -7,6 +7,8 @@ import {
   Truck,
   HeartHandshake,
 } from "lucide-react";
+import deliveryIllustration from "../assets/delivery_illustration.png";
+import teamWorkIllustration from "../assets/team_work_illustration.png";
 
 export default function Landing() {
   const features = [
@@ -25,13 +27,6 @@ export default function Landing() {
       title: "NGO Network",
       desc: "Instantly connect restaurants with nearby NGOs, shelters, and food banks.",
     },
-  ];
-
-  const stats = [
-    ["15K+", "Meals Saved"],
-    ["320+", "Restaurants"],
-    ["140+", "NGOs"],
-    ["98%", "Success Rate"],
   ];
 
   // Staggered animation variants for lists
@@ -150,47 +145,17 @@ export default function Landing() {
             <motion.div 
               animate={{ y: [-10, 10, -10] }}
               transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-              className="relative z-10 rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-2xl p-8 shadow-2xl shadow-emerald-500/10"
+              className="relative z-10 rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-2xl p-4 shadow-2xl shadow-emerald-500/10 overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 to-cyan-500/5 rounded-3xl" />
               <img
-                src="https://illustrations.popsy.co/gray/delivery.svg"
-                alt="Delivery illustration"
-                className="w-full relative z-10 drop-shadow-2xl opacity-90"
+                src={deliveryIllustration}
+                alt="Food delivery illustration"
+                className="w-full relative z-10 drop-shadow-2xl rounded-2xl object-cover"
               />
             </motion.div>
           </motion.div>
         </div>
-      </section>
-
-      {/* Stats */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-12">
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
-        >
-          {stats.map((item) => (
-            <motion.div
-              key={item[1]}
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className="group relative rounded-3xl bg-gradient-to-b from-white/10 to-transparent p-px transition-all duration-300"
-            >
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-emerald-500/0 to-emerald-500/0 group-hover:from-emerald-500/10 transition-colors duration-500" />
-              <div className="relative h-full rounded-[23px] bg-[#0A1120] backdrop-blur-xl p-8 text-center border border-white/5">
-                <h2 className="text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400 mb-2">
-                  {item[0]}
-                </h2>
-                <p className="text-sm font-medium text-emerald-400/80 tracking-wide uppercase">
-                  {item[1]}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </section>
 
       {/* How It Works */}
@@ -299,11 +264,11 @@ export default function Landing() {
 
           <div className="relative lg:ml-10">
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 blur-3xl rounded-full" />
-            <div className="relative rounded-[2rem] border border-white/10 bg-slate-900/50 backdrop-blur-2xl p-8 shadow-2xl">
+            <div className="relative rounded-[2rem] border border-white/10 bg-slate-900/50 backdrop-blur-2xl p-4 shadow-2xl overflow-hidden">
               <img
-                src="https://illustrations.popsy.co/gray/team-work.svg"
+                src={teamWorkIllustration}
                 alt="Team working together"
-                className="w-full opacity-90 drop-shadow-lg filter brightness-110"
+                className="w-full rounded-2xl object-cover drop-shadow-lg"
               />
             </div>
           </div>
@@ -321,7 +286,7 @@ export default function Landing() {
               Start Saving Food Today
             </h2>
             <p className="text-lg text-slate-300 max-w-2xl mx-auto mb-10 font-light">
-              Join thousands of restaurants, NGOs, and volunteers working together to reduce global food waste and feed those in need.
+              Join restaurants, NGOs, and volunteers working together to reduce global food waste and feed those in need.
             </p>
             
             <div className="flex flex-col sm:flex-row justify-center gap-4">

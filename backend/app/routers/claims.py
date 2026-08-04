@@ -50,6 +50,17 @@ def create(
 
 
 # -------------------------------------
+# Completed Claims History (NGO)
+# -------------------------------------
+@router.get("/completed-history")
+def completed_history(
+    db: Session = Depends(get_db),
+    ngo: User = Depends(get_current_user)
+):
+    return get_ngo_completed_claims(db, ngo)
+
+
+# -------------------------------------
 # My Claims
 # -------------------------------------
 

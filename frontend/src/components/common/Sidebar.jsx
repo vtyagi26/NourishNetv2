@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import { LayoutDashboard, PlusCircle, List, ClipboardCheck, Truck } from "lucide-react";
+import { Home, LayoutDashboard, PlusCircle, List, ClipboardCheck, Truck } from "lucide-react";
 
 function Sidebar() {
     const { user } = useAuth();
@@ -9,7 +9,7 @@ function Sidebar() {
 
     // Helper to map icons to paths
     const getIcon = (path) => {
-        if (path.includes("dashboard")) return <LayoutDashboard size={20} />;
+        if (path === "/restaurant" || path === "/ngo" || path === "/volunteer" || path === "/admin" || path.includes("dashboard")) return <Home size={20} />;
         if (path.includes("create")) return <PlusCircle size={20} />;
         if (path.includes("donations") || path.includes("claims")) return <List size={20} />;
         if (path.includes("deliveries")) return <Truck size={20} />;
@@ -18,17 +18,21 @@ function Sidebar() {
 
     const menus = {
         RESTAURANT: [
-            { name: "Dashboard", path: "/restaurant" }, // Adjusted path to match your routes
+            { name: "Home", path: "/restaurant" },
             { name: "Create Donation", path: "/restaurant/create-donation" },
-            { name: "My Donations", path: "/restaurant/my-donations" }
+            { name: "My Donations", path: "/restaurant/my-donations" },
+            { name: "Donation Stats", path: "/restaurant/stats" }
         ],
         NGO: [
-            { name: "Dashboard", path: "/ngo" },
-            { name: "Claims", path: "/ngo/claims" }
+            { name: "Home", path: "/ngo" },
+            { name: "Browse Donations", path: "/ngo/claims" },
+            { name: "My Active Claims", path: "/ngo/my-claims" },
+            { name: "Completed Claims", path: "/ngo/completed-claims" }
         ],
         VOLUNTEER: [
-            { name: "Dashboard", path: "/volunteer" },
-            { name: "Deliveries", path: "/volunteer/deliveries" }
+            { name: "Home", path: "/volunteer" },
+            { name: "Assigned Deliveries", path: "/volunteer/deliveries" },
+            { name: "Completed (15 Days)", path: "/volunteer/completed-deliveries" }
         ],
         ADMIN: [
             { name: "Dashboard", path: "/admin" }

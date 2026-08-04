@@ -71,3 +71,8 @@ export const completeClaim = async(id)=>{
     return response.data;
 
 };
+
+export const getCompletedClaimsHistory = async () => {
+    const response = await api.get("/claims/completed-history");
+    return response.data;
+};

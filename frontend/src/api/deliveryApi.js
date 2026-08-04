@@ -77,3 +77,8 @@ export const completeDelivery = async(id)=>{
     return response.data;
 
 };
+
+export const getCompletedDeliveries15Days = async () => {
+    const response = await api.get("/deliveries/completed-15-days");
+    return response.data;
+};

@@ -7,7 +7,9 @@ import {
     Truck, 
     LogOut, 
     Menu, 
-    X 
+    X,
+    BarChart2,
+    CheckCircle2
 } from "lucide-react";
 
 const DashboardLayout = () => {
@@ -31,19 +33,25 @@ const DashboardLayout = () => {
     const getNavLinks = () => {
         if (role === "NGO") {
             return [
-                { name: "Browse Donations", path: "/ngo/claims", icon: <Home size={20} /> },
-                { name: "My Claims", path: "/ngo/my-claims", icon: <ClipboardList size={20} /> },
+                { name: "Home", path: "/ngo", icon: <Home size={20} /> },
+                { name: "Browse Donations", path: "/ngo/claims", icon: <ClipboardList size={20} /> },
+                { name: "My Active Claims", path: "/ngo/my-claims", icon: <ClipboardList size={20} /> },
+                { name: "Completed Claims", path: "/ngo/completed-claims", icon: <CheckCircle2 size={20} /> },
             ];
         }
         if (role === "RESTAURANT") {
             return [
+                { name: "Home", path: "/restaurant", icon: <Home size={20} /> },
                 { name: "Create Donation", path: "/restaurant/create-donation", icon: <PlusCircle size={20} /> },
                 { name: "My Donations", path: "/restaurant/my-donations", icon: <ClipboardList size={20} /> },
+                { name: "Donation Stats", path: "/restaurant/stats", icon: <BarChart2 size={20} /> },
             ];
         }
         if (role === "VOLUNTEER") {
             return [
+                { name: "Home", path: "/volunteer", icon: <Home size={20} /> },
                 { name: "Assigned Deliveries", path: "/volunteer/deliveries", icon: <Truck size={20} /> },
+                { name: "Completed (15 Days)", path: "/volunteer/completed-deliveries", icon: <CheckCircle2 size={20} /> },
             ];
         }
         return [];

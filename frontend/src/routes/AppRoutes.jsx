@@ -11,14 +11,17 @@ import Register from "../pages/auth/Register";
 import RestaurantDashboard from "../pages/restaurant/RestaurantDashboard";
 import CreateDonation from "../pages/restaurant/CreateDonation";
 import MyDonations from "../pages/restaurant/MyDonations";
+import RestaurantStats from "../pages/restaurant/RestaurantStats";
 
 import NGODashboard from "../pages/ngo/NGODashboard";
 import Claims from "../pages/ngo/Claims";
 import MyClaims from "../pages/ngo/MyClaims";
 import LiveTracking from "../pages/ngo/LiveTracking";
+import CompletedClaims from "../pages/ngo/CompletedClaims";
 
 import VolunteerDashboard from "../pages/volunteer/VolunteerDashboard";
 import Deliveries from "../pages/volunteer/Deliveries";
+import CompletedDeliveries from "../pages/volunteer/CompletedDeliveries";
 
 import AdminDashboard from "../pages/admin/AdminDashboard";
 
@@ -81,6 +84,15 @@ export default function AppRoutes() {
                     }
                 />
 
+                <Route
+                    path="/restaurant/stats"
+                    element={
+                        <ProtectedRoute allowedRoles={["RESTAURANT"]}>
+                            <RestaurantStats />
+                        </ProtectedRoute>
+                    }
+                />
+
 
                 {/* NGO Routes */}
                 <Route
@@ -111,6 +123,15 @@ export default function AppRoutes() {
                 />
 
                 <Route
+                    path="/ngo/completed-claims"
+                    element={
+                        <ProtectedRoute allowedRoles={["NGO"]}>
+                            <CompletedClaims />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="/ngo/tracking/:deliveryId"
                     element={
                         <ProtectedRoute allowedRoles={["NGO"]}>
@@ -135,6 +156,15 @@ export default function AppRoutes() {
                     element={
                         <ProtectedRoute allowedRoles={["VOLUNTEER"]}>
                             <Deliveries />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/volunteer/completed-deliveries"
+                    element={
+                        <ProtectedRoute allowedRoles={["VOLUNTEER"]}>
+                            <CompletedDeliveries />
                         </ProtectedRoute>
                     }
                 />

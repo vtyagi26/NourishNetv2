@@ -4,6 +4,12 @@ from datetime import datetime
 
 from enum import Enum
 
+from typing import Optional
+
+from app.schemas.donation import DonationResponse
+
+from app.schemas.delivery import DeliveryResponse
+
 
 
 
@@ -12,6 +18,8 @@ class ClaimStatus(str, Enum):
     REQUESTED="REQUESTED"
 
     APPROVED="APPROVED"
+
+    PENDING="PENDING"
 
     COMPLETED="COMPLETED"
 
@@ -53,7 +61,13 @@ class ClaimResponse(BaseModel):
     status:ClaimStatus
 
 
-    created_at:datetime
+    created_at:Optional[datetime] = None
+
+
+    donation: Optional[DonationResponse] = None
+
+
+    delivery: Optional[DeliveryResponse] = None
 
 
 
