@@ -2,13 +2,12 @@ export const createTrackingSocket = (
     deliveryId,
     onMessage
 )=>{
+    const apiBase = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+    const wsProtocol = apiBase.startsWith("https") ? "wss" : "ws";
+    const host = apiBase.replace(/^https?:\/\//, "");
+    const wsUrl = `${wsProtocol}://${host}/ws/delivery/${deliveryId}`;
 
-
-    const socket = new WebSocket(
-
-        `ws://127.0.0.1:8000/ws/delivery/${deliveryId}`
-
-    );
+    const socket = new WebSocket(wsUrl);
 
 
 
