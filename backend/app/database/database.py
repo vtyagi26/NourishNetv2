@@ -5,7 +5,9 @@ from app.core.config import settings
 
 
 
-db_url = settings.DATABASE_URL
+import os
+
+db_url = os.getenv("DATABASE_URL", settings.DATABASE_URL)
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 

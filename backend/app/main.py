@@ -34,10 +34,8 @@ from app.models.notification import Notification
 from sqlalchemy import text
 
 # Create Database Tables
-Base.metadata.create_all(bind=engine)
-
-# Auto-migration: Ensure new columns exist on existing PostgreSQL tables
 try:
+    Base.metadata.create_all(bind=engine)
     with engine.connect() as conn:
         conn.execute(text("""
             ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS destination_address VARCHAR;
@@ -47,35 +45,36 @@ try:
         conn.commit()
         print("✅ Database migration complete: deliveries columns verified.")
 except Exception as e:
-    print(f"⚠️ Migration note: {e}")
-
+    print(f"⚠️ Database init note: {e}")
 
 
 app = FastAPI(
-
     title="NourishNet API",
-
     description="Food Rescue and Donation Platform",
-
     version="1.0.0"
-
 )
-
-
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
+import os
+
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://nourish-netv2.vercel.app"
+]
+if frontend_url:
+    origins.append(frontend_url)
 
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
-    ],
-    allow_origin_regex=r"http://.*",
+    allow_origins=origins,
+    allow_origin_regex=r"https?://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
